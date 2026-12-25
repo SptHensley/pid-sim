@@ -10,18 +10,11 @@ x = 0 #position intially
 v = 0 #initial velocity
 target = 1 #controller
 
-
-
-# m*x'' = -k*x - c*x' + u
-# a =  (-k*x - c*x' + u)/m
-# v = v + a*dt
-# x = x + v*dt 
-
 def simulate(kp, ki, kd, t = 20):
     x = 0
     v = 0
     integral = 0
-    previous_err = 0
+    previous_err = target - x
     x_list = []
     t_list = []
     for i in range(round(t / dt)):
@@ -37,15 +30,23 @@ def simulate(kp, ki, kd, t = 20):
         previous_err = error
     return t_list, x_list 
 
+def settling_time(t_list, x_list, target, band = 0.02):
+    upper = target + target * band
+    lower = target - target * band
+    for i in range(len(x_list)):
+        j = len(x_list) - 1 - i
+        if x_list[j] > upper or x_list[j] < lower:
+            return t_list[j]
 
-t, x = simulate(10, 5, 0)
-plt.plot(t, x, label = "ki = 5")
-t, x = simulate(10, 10, 0)
-plt.plot(t, x, label = "ki = 10")
-t, x = simulate(10, 15, 0)
-plt.plot(t, x, label = "ki = 15")
+def metrics(t, x):
+    overshoot = max(0, (((max(x) - target) / target ) * 100))
+    s = settling_time(t, x, target)
+    return s, overshoot
 
-plt.legend()
-plt.show()
+t, x = simulate(10, 10, 2, 20)
+print(metrics(t, x))
+
+#plt.legend()
+#plt.show()
 
     
