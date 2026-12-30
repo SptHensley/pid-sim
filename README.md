@@ -4,7 +4,7 @@ A Python simulation of a mass on a spring, controlled with a PID controller, wri
 
 ## What it does
 
-Simulates and graphs the behaviour of a mass on a spring when controlled with a PID loop. Uses the equation m*x'' = -k*x - c*x' + u, with parameter values m = 1 kg, k = 10 N/m, c = 0.5 kg/s.
+Simulates and graphs the behaviour of a mass on a spring when controlled with a PID loop. Uses the equation m*x'' = -k`*`x - c`*`x' + u, with parameter values m = 1 kg, k = 10 N/m, c = 0.5 kg/s.
 
 ## How it works
 
